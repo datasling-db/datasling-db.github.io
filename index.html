@@ -171,67 +171,69 @@
 
                 <!-- Cost per Query -->
                 <div>
-                    <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--muted); margin-bottom:12px;">Cost per Query &mdash; lower is better</div>
+                    <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--muted); margin-bottom:12px;">3-Year Full TCO &mdash; lower is better</div>
                     <svg viewBox="0 0 300 185" xmlns="http://www.w3.org/2000/svg" style="width:100%; display:block;">
                         <line x1="10" y1="10" x2="10" y2="155" stroke="#e5e5e5" stroke-width="1"/>
                         <line x1="10" y1="155" x2="295" y2="155" stroke="#e5e5e5" stroke-width="1"/>
                         <line x1="10" y1="55"  x2="295" y2="55"  stroke="#f0f0f0" stroke-width="1" stroke-dasharray="3,3"/>
                         <line x1="10" y1="105" x2="295" y2="105" stroke="#f0f0f0" stroke-width="1" stroke-dasharray="3,3"/>
 
-                        <!-- CPU: 1x baseline → h=40 → y=105 -->
-                        <rect class="bar bar-1" x="18"  y="105" width="52" height="40" rx="2" fill="#ddd"/>
-                        <text class="bar-label bar-label-1" x="44"  y="99"  text-anchor="middle" fill="#999" font-size="10" font-family="Courier New,monospace">1x</text>
+                        <!-- CPU stack: 9.5x -->
+                        <rect class="bar bar-1" x="18"  y="130" width="52" height="25" rx="2" fill="#ddd"/>
+                        <text class="bar-label bar-label-1" x="44"  y="124" text-anchor="middle" fill="#999" font-size="10" font-family="Courier New,monospace">9.5x</text>
                         <text x="44"  y="170" text-anchor="middle" fill="#999" font-size="11"  font-family="Courier New,monospace">CPU</text>
 
-                        <!-- CPU+GPU: 2.5x → h=125 → y=30 -->
-                        <rect class="bar bar-2" x="82"  y="30"  width="52" height="125" rx="2" fill="#ddd"/>
-                        <text class="bar-label bar-label-2" x="108" y="24"  text-anchor="middle" fill="#999" font-size="10" font-family="Courier New,monospace">2.5x</text>
-                        <text x="108" y="170" text-anchor="middle" fill="#999" font-size="11"  font-family="Courier New,monospace">CPU+GPU</text>
+                        <!-- GPU stack (on-prem): 26x -->
+                        <rect class="bar bar-2" x="82"  y="88"  width="52" height="67" rx="2" fill="#ddd"/>
+                        <text class="bar-label bar-label-2" x="108" y="82"  text-anchor="middle" fill="#999" font-size="10" font-family="Courier New,monospace">26x</text>
+                        <text x="108" y="170" text-anchor="middle" fill="#999" font-size="11"  font-family="Courier New,monospace">GPU OP</text>
 
-                        <!-- CPU+Accel: 1.8x → h=90 → y=65 -->
-                        <rect class="bar bar-3" x="146" y="65"  width="52" height="90" rx="2" fill="#ddd"/>
-                        <text class="bar-label bar-label-3" x="172" y="59"  text-anchor="middle" fill="#999" font-size="10" font-family="Courier New,monospace">1.8x</text>
-                        <text x="172" y="170" text-anchor="middle" fill="#999" font-size="11"  font-family="Courier New,monospace">CPU+Accel.</text>
+                        <!-- GPU stack (AWS): 58x -->
+                        <rect class="bar bar-3" x="146" y="5"  width="52" height="150" rx="2" fill="#ddd"/>
+                        <text class="bar-label bar-label-3" x="172" y="17" text-anchor="middle" fill="#999" font-size="10" font-family="Courier New,monospace">58x</text>
+                        <text x="172" y="170" text-anchor="middle" fill="#999" font-size="11"  font-family="Courier New,monospace">GPU AWS</text>
 
-                        <!-- DataSling: 0.1x → h=5 → y=150 -->
-                        <rect class="bar bar-4" x="210" y="150" width="52" height="5"   rx="2" fill="#A78BFA"/>
-                        <text class="bar-label bar-label-4" x="236" y="144" text-anchor="middle" fill="#A78BFA" font-size="10" font-weight="bold" font-family="Courier New,monospace">0.1x</text>
-                        <text x="236" y="170" text-anchor="middle" fill="#A78BFA" font-size="11"  font-weight="bold" font-family="Courier New,monospace">DataSling</text>
+                        <!-- NDPU appliance baseline: 1x -->
+                        <rect class="bar bar-4" x="210" y="152" width="52" height="3" rx="2" fill="#A78BFA"/>
+                        <text class="bar-label bar-label-4" x="236" y="146" text-anchor="middle" fill="#A78BFA" font-size="10" font-weight="bold" font-family="Courier New,monospace">1x</text>
+                        <text x="236" y="170" text-anchor="middle" fill="#A78BFA" font-size="11"  font-weight="bold" font-family="Courier New,monospace">NDPU</text>
                     </svg>
                 </div>
 
                 <!-- Throughput -->
                 <div>
-                    <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--muted); margin-bottom:12px;">Throughput &mdash; higher is better</div>
+                    <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--muted); margin-bottom:12px;">1B Vectors + Filter &mdash; Throughput (K QPS)</div>
                     <svg viewBox="0 0 300 185" xmlns="http://www.w3.org/2000/svg" style="width:100%; display:block;">
                         <line x1="10" y1="10" x2="10" y2="155" stroke="#e5e5e5" stroke-width="1"/>
                         <line x1="10" y1="155" x2="295" y2="155" stroke="#e5e5e5" stroke-width="1"/>
                         <line x1="10" y1="55"  x2="295" y2="55"  stroke="#f0f0f0" stroke-width="1" stroke-dasharray="3,3"/>
                         <line x1="10" y1="105" x2="295" y2="105" stroke="#f0f0f0" stroke-width="1" stroke-dasharray="3,3"/>
 
-                        <!-- CPU: 1x → h=3 → y=152 -->
-                        <rect class="bar bar-1" x="18"  y="152" width="52" height="3"   rx="2" fill="#ddd"/>
-                        <text class="bar-label bar-label-1" x="44"  y="146" text-anchor="middle" fill="#999" font-size="10" font-family="Courier New,monospace">1x</text>
+                        <!-- CPU stack: ~1.5K -->
+                        <rect class="bar bar-1" x="18"  y="140" width="52" height="15" rx="2" fill="#ddd"/>
+                        <text class="bar-label bar-label-1" x="44"  y="134" text-anchor="middle" fill="#999" font-size="10" font-family="Courier New,monospace">1.5</text>
                         <text x="44"  y="170" text-anchor="middle" fill="#999" font-size="11"  font-family="Courier New,monospace">CPU</text>
 
-                        <!-- CPU+GPU: 8x → h=24 → y=131 -->
-                        <rect class="bar bar-2" x="82"  y="131" width="52" height="24"  rx="2" fill="#ddd"/>
-                        <text class="bar-label bar-label-2" x="108" y="125" text-anchor="middle" fill="#999" font-size="10" font-family="Courier New,monospace">8x</text>
-                        <text x="108" y="170" text-anchor="middle" fill="#999" font-size="11"  font-family="Courier New,monospace">CPU+GPU</text>
+                        <!-- H100 on-prem with filter offload: ~2.5K -->
+                        <rect class="bar bar-2" x="82"  y="130" width="52" height="25" rx="2" fill="#ddd"/>
+                        <text class="bar-label bar-label-2" x="108" y="124" text-anchor="middle" fill="#999" font-size="10" font-family="Courier New,monospace">2.5</text>
+                        <text x="108" y="170" text-anchor="middle" fill="#999" font-size="11"  font-family="Courier New,monospace">GPU OP</text>
 
-                        <!-- CPU+Accel: 15x → h=45 → y=110 -->
-                        <rect class="bar bar-3" x="146" y="110" width="52" height="45"  rx="2" fill="#ddd"/>
-                        <text class="bar-label bar-label-3" x="172" y="104" text-anchor="middle" fill="#999" font-size="10" font-family="Courier New,monospace">15x</text>
-                        <text x="172" y="170" text-anchor="middle" fill="#999" font-size="11"  font-family="Courier New,monospace">CPU+Accel.</text>
+                        <!-- H100 AWS with filter offload: ~2.0K -->
+                        <rect class="bar bar-3" x="146" y="135" width="52" height="20" rx="2" fill="#ddd"/>
+                        <text class="bar-label bar-label-3" x="172" y="129" text-anchor="middle" fill="#999" font-size="10" font-family="Courier New,monospace">2.0</text>
+                        <text x="172" y="170" text-anchor="middle" fill="#999" font-size="11"  font-family="Courier New,monospace">GPU AWS</text>
 
-                        <!-- DataSling: 40x → h=150 → y=5 -->
+                        <!-- NDPU projected with metadata filter: ~15K -->
                         <rect class="bar bar-4" x="210" y="5"   width="52" height="150" rx="2" fill="#A78BFA"/>
-                        <text class="bar-label bar-label-4" x="236" y="17"  text-anchor="middle" fill="white" font-size="10" font-weight="bold" font-family="Courier New,monospace">40x</text>
-                        <text x="236" y="170" text-anchor="middle" fill="#A78BFA" font-size="11"  font-weight="bold" font-family="Courier New,monospace">DataSling</text>
+                        <text class="bar-label bar-label-4" x="236" y="17" text-anchor="middle" fill="white" font-size="10" font-weight="bold" font-family="Courier New,monospace">15</text>
+                        <text x="236" y="170" text-anchor="middle" fill="#A78BFA" font-size="11"  font-weight="bold" font-family="Courier New,monospace">NDPU</text>
                     </svg>
                 </div>
 
             </div>
+
+            <p style="font-size:12px; color:#888; margin-top:14px; line-height:1.5; max-width:700px;">3-year full TCO includes hardware or cloud rental, enterprise software licensing, and 3 years of power, colocation, and ops. H100 latency/throughput values are measured benchmark ranges; filtered-query GPU throughput reflects CPU offload overhead; NDPU throughput figures are pre-silicon projections.</p>
         </div>
     </div>
 
@@ -320,7 +322,7 @@
                     <text x="654" y="73" text-anchor="middle" fill="white" font-size="13" font-family="Courier New,monospace" font-weight="bold">NDPU</text>
                     <text x="654" y="91" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10" font-family="Courier New,monospace">Compute</text>
 
-                    <text x="571" y="136" text-anchor="middle" fill="#A78BFA" font-size="11" font-family="Courier New,monospace">compute lives next to data &mdash; nothing moves</text>
+                    <text x="571" y="136" text-anchor="middle" fill="#A78BFA" font-size="11" font-family="Courier New,monospace">compute lives next to data</text>
                     <text x="571" y="158" text-anchor="middle" fill="rgba(167,139,250,0.6)" font-size="11" font-family="Arial,sans-serif">linear scale &middot; zero overhead</text>
 
                 </svg>
