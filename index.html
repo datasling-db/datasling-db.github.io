@@ -292,6 +292,8 @@
   .logo { font: 800 19px var(--sans); color: var(--purple); letter-spacing: -0.01em; }
   .logo .sub { font: 600 13px var(--mono); color: var(--muted); letter-spacing: 0; margin-left: 2px; }
   nav .links a.active { box-shadow: inset 0 -2px 0 var(--lavender); }
+  nav .links a { white-space: nowrap; }
+  @media (max-width: 920px) { nav .wrap { gap: 16px; } nav .links { gap: 14px; min-width: 0; overflow-x: auto; scrollbar-width: none; } }
   .hero { background: var(--panel-2); border-bottom: 1px solid var(--border); padding: 48px 0 32px; margin-bottom: 28px; }
   .hero h1 { font-size: clamp(40px, 6vw, 64px); color: var(--purple); }
   .hero h1 .cursor { background: var(--lavender); }
@@ -365,6 +367,8 @@
       <a href="#performance">Benchmark</a>
       <a href="#compare">vs Milvus</a>
       <a href="#get">Get DBX</a>
+      <a href="docs.html">Docs</a>
+      <a href="use-cases.html">Use cases</a>
     </div>
   </div>
 </nav>
