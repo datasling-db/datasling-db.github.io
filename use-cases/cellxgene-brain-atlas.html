@@ -216,6 +216,9 @@
 
     <p><b>The first time.</b> Measured from a fresh start of each server, one query at a time: after the first query, a filter DBX had seen once cost it 0.54–1.36 ms against Milvus's 3.6–13 ms. A donor DBX had not seen before was the exception: 3.4 ms against Milvus's 2.7 ms, because DBX first gathers that donor's cells. The very first filtered query after a restart took DBX 1.5–2.2 s, while it calibrated its filtered-query planner on this 5.3-million-cell index (once per index per start); Milvus's first queries took 14–250 ms.</p>
 
+    <p><b>Without the network.</b> The filtered times above are end to end, each including its system's own protocol. Timed inside each server instead, at the same settings (DBX by the execution time it reports, Milvus by its own request traces, an upper bound), in two runs: the glutamatergic filter took DBX 0.56–0.59 ms against Milvus's 11.9–12.0 ms, the vascular filter 0.31–0.51 ms against 2.95–3.37 ms, the region filter 0.26–0.27 ms against 5.8–6.0 ms, and the per-donor filter 0.27–0.29 ms against 1.82–1.83 ms. That is 6–22× inside the servers against 6–21× end to end, so the protocols do not account for the gap.</p>
+    <p><b>Row order.</b> The source file stores the cells grouped, which lets DBX skip whole blocks of rows for some filters. To check how much the results depend on that, DBX ran the same queries over the same cells in shuffled order, at recall 0.95, one query at a time, from a fresh start. Against the file order, the cell-type filters took between 8% less and 27% more time, the donor filter 26% more, and the region filter 69% more (0.31 ms against 0.18 ms). Measured against Milvus's times above, DBX's margins on the shuffled cells are 5–19×, against 6–21× in file order. Milvus was not rerun on the shuffled copy.</p>
+
     <h2>What it took</h2>
     <p>This dataset found a weakness. On its first run, Milvus beat DBX's IVF_FLAT by 2.1–2.5×, while DBX won IVF on SIFT, GloVe and GIST. The cause was a threshold: DBX's compact 8-bit codes for IVF lists, which let a probe score candidates without touching their full vectors, were enabled only from 64 dimensions, a limit inherited from the HNSW code. At 50 dimensions every candidate was a scattered float32 read. Zero-padding the same vectors to 64 dimensions made the search 5–10× faster at identical recall, which confirmed it.</p>
     <p>The fix enabled the codes at any dimension the block layout fits, prefetched the rows of the code-less path and split it across cores sooner. It returns the same neighbours as before, bit for bit. Two further changes came from the filtered runs: a filtered-IVF planner calibrated per index on its own data instead of on SIFT, and a filter cache that accounts its real memory and stops a burst of new filters from evicting the ones in use. The second one raised 16-client throughput on the per-donor filter from 2,200 to 18,900 queries per second.</p>
@@ -235,10 +238,9 @@
 
     <h2>What this does not show</h2>
     <ul>
-      <li><b>End to end, not engine time:</b> DBX over HTTP with SQL, Milvus over gRPC, from the same load generator.</li>
+      <li><b>Server-side times for the filtered IVF searches only.</b> The unfiltered and HNSW comparisons were timed end to end, DBX over HTTP with SQL and Milvus over gRPC, from the same load generator.</li>
       <li><b>Warm filters in the chart.</b> DBX keeps the rows that pass each filter for later queries, and Milvus has no equivalent; the first-time costs are above, and on a donor it has not seen DBX is the slower of the two.</li>
       <li><b>One machine,</b> and one dataset with a 50-dimensional embedding. Larger embeddings shift costs toward distance computation.</li>
-      <li><b>Ordered columns.</b> The cell type column is stored sorted, which also lets DBX skip blocks for cell-type filters; donor and cluster are not.</li>
     </ul>
 
     <div class="pager">

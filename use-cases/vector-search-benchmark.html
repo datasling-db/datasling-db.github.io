@@ -235,12 +235,15 @@
     </ul>
     <p>Against Microsoft's own DiskANN implementation, on SIFT-1M with equal direct-I/O caches, DBX's DiskANN served 1.21–1.35× the queries per second at the same recall, with 25–34% lower median latency.</p>
 
+    <h2>A check on SIFT</h2>
+    <p>The dataset matrix above ran with a macOS power-saving mode on and with Milvus at its default segment size. SIFT-1M with HNSW was run again with power saving off and with Milvus keeping the whole collection in one segment, as DBX keeps one index, same cores and memory, at recall 0.95. With one segment, the two systems reached the same recall at the same beam (0.961 and 0.963 at a beam of 48), so Milvus's extra recall per beam in the matrix came from its segments. DBX answered in 0.100 ms against Milvus's 0.422 ms (4.2×, against 3.6× in the matrix) and served 62,600 queries per second with 16 clients against 7,500. Timed inside each server (DBX's reported execution time, Milvus's request traces), the medians were 0.087 ms and 0.429 ms, 4.9×: the gap is not the protocols.</p>
+
     <h2>What this does not show</h2>
     <ul>
-      <li><b>End to end, not engine time.</b> The protocols differ (HTTP and SQL against gRPC and protobuf), so each number includes its system's own request path.</li>
-      <li><b>One machine.</b> A virtual machine whose virtual cores are not pinned to physical ones. A power-saving mode that slows DBX more than Milvus was on for the dataset matrix, so those ratios understate DBX rather than flatter it.</li>
-      <li><b>Segments.</b> Milvus splits a collection into segments and searches each at the requested width, so it reaches more recall per width setting. That is why the comparison matches recall, not settings.</li>
-      <li><b>Scale.</b> All datasets here are around one million vectors. At 10 million synthetic 128-d vectors in 64 tight clusters, DBX's HNSW (M=16, efConstruction=200) reaches recall@10 0.83 at a beam of 512, where Milvus reached 0.9996 in an earlier test with the same settings. At that scale and on such data, the ranking can reverse.</li>
+      <li><b>End to end, not engine time,</b> except the SIFT check above. The protocols differ (HTTP and SQL against gRPC and protobuf), so each number includes its system's own request path. Where the comparisons were also timed inside the servers (SIFT here, and the two single-cell studies), the gaps there were as large or larger.</li>
+      <li><b>One machine.</b> A virtual machine whose virtual cores are not pinned to physical ones. The dataset matrix ran with a power-saving mode on that slows DBX more than Milvus; only SIFT with HNSW was run again without it, and its ratio rose from 3.6× to 4.2×, so the matrix's ratios understate DBX rather than flatter it.</li>
+      <li><b>Segments.</b> In the matrix, Milvus split each collection into segments and searched each at the requested width, so it reached more recall per width setting; the comparison matches recall, not settings. Only the SIFT check ran Milvus in one segment.</li>
+      <li><b>Scale.</b> All datasets here are around one million vectors. On harder synthetic data, 128-d vectors in 64 tight clusters, the recall a single HNSW graph reaches at a given beam falls as the collection grows. With the same parameters (M=16, efConstruction=200) and a beam of 512, DBX and the reference hnswlib library reach recall@10 0.97 and 0.96 at 2 million vectors, so DBX's graph is as good as the reference; DBX reaches 0.83 at 10 million. Milvus reached 0.9996 at 10 million in an earlier test because it searched each of its segments at that beam: hnswlib split into four segments reaches 0.995 at 2 million, doing about four times the work per query. Speed at matched recall at 10 million was not measured.</li>
     </ul>
 
     <div class="pager">
