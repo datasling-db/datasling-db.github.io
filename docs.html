@@ -590,6 +590,7 @@ COMMIT;</pre>
         <tr><td><code>STATEMENT_TIMEOUT</code> <span class="new">newer than 0.1.0</span></td><td>server default</td><td>Milliseconds a statement may run; <code>0</code>: no limit.</td></tr>
         <tr><td><code>QUERY_MEMORY_MB</code> <span class="new">newer than 0.1.0</span></td><td>server default</td><td>Memory a statement may allocate; <code>0</code>: no limit.</td></tr>
         <tr><td><code>FILTER_STRATEGY</code></td><td><code>0</code></td><td>Force a filtered plan: <code>0</code> planner's choice, <code>1</code> exact scan, <code>2</code> filtered walk, <code>3</code> ACORN walk, <code>4</code> IVF probe.</td></tr>
+        <tr><td><code>FILTER_CACHE</code> <span class="new">newer than 0.1.0</span></td><td><code>1</code></td><td>Reuse each filter's passing rows across queries; <code>0</code> evaluates every query's filter afresh and keeps nothing.</td></tr>
         <tr><td><code>TRANSACTION ISOLATION LEVEL</code></td><td>REPEATABLE READ</td><td><code>SET TRANSACTION ISOLATION LEVEL SERIALIZABLE</code>, or for the session with <code>SET SESSION CHARACTERISTICS AS TRANSACTION …</code> <span class="new">newer than 0.1.0</span>.</td></tr>
       </tbody>
     </table></div>
